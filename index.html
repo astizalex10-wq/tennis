@@ -519,7 +519,9 @@ footer .phone{color:var(--ink);font-size:22px}
     $('sms').href = `sms:${NUM}?&body=${encodeURIComponent(text)}`;
     const subj = `Tennis booking request: ${d.name.trim()}, ${fmtD(d.date)} ${fmtT(d.time)}`;
     $('mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}`;
-    payload = {name: d.name.trim(), email: d.email.trim(), _replyto: d.email.trim(), _subject: subj, _template: 'box', _captcha: 'false', message: text};
+    const first = d.name.trim().split(/\s+/)[0];
+    const confirm = [`Hi ${first}, thanks for booking with Alejandro Astiz Tennis!`, '', solo(d) ? `You're on my waitlist. I'll pair you with another ${d.level.toLowerCase()} player who books the same lesson and text you when I find a match. No payment until you're paired.` : 'I got your lesson request. Your time is held once I confirm it, and I will text or email you shortly (usually the same day).', '', 'Here is what you sent:', '', ...rows.map(([k,v]) => `${k}: ${v}`), '', solo(d) ? `Price once you're paired: ${payAmt}.` : d.pay === 'zelle' ? `Payment: ${payAmt} by Zelle to Alejandro Astiz at (858) 663-5854, after I confirm. Put your name and lesson date in the memo.` : `Payment: ${payAmt} in cash at the lesson.`, 'Please arrive 10 minutes early for a quick warm-up.', '', 'Need to change something? Just reply to this email or text (858) 663-5854.', '', 'See you on court,', 'Alejandro'].join('\n');
+    payload = {name: d.name.trim(), email: d.email.trim(), _replyto: d.email.trim(), _subject: subj, _template: 'box', _captcha: 'false', _autoresponse: confirm, message: text};
     openDlg();
   });
 
