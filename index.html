@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book with Alejandro Astiz</title>
+<meta name="description" content="Private, two-player and small-group tennis lessons with Alejandro Astiz. Kids and adults, all levels. Book in a few taps.">
+<meta property="og:title" content="Tennis lessons with Alejandro Astiz">
+<meta property="og:description" content="Private, two-player and small-group lessons for kids and adults. Trained at Piatti Tennis Center, Italy. Book in a few taps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://astizalex10-wq.github.io/tennis/">
+<meta property="og:image" content="https://astizalex10-wq.github.io/tennis/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1e5a43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2240%200%20320%20410%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%2240%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22410%22%20rx%3D%2260%22%20fill%3D%22%231E5A43%22/%3E%3Cg%20transform%3D%22translate%28200%20236%29%22%3E%3Cg%20transform%3D%22rotate%2834%29%22%3E%3Cg%20id%3D%22rkf%22%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-122%22%20rx%3D%2254%22%20ry%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%2213%22/%3E%3Cpath%20d%3D%22M-26%20-58%20L-6%20-6%20M26%20-58%20L6%20-6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Crect%20x%3D%22-7%22%20y%3D%22-14%22%20width%3D%2214%22%20height%3D%2266%22%20rx%3D%224%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%22-12%22%20y%3D%2248%22%20width%3D%2224%22%20height%3D%22106%22%20rx%3D%228%22%20fill%3D%22%23E8D39C%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28-34%29%22%3E%3Cuse%20href%3D%22%23rkf%22/%3E%3C/g%3E%3Crect%20x%3D%22-47.0%22%20y%3D%2277.6%22%20width%3D%2294.1%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23C9A24D%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-196%22%20r%3D%2219%22%20fill%3D%22%23D8F04A%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -121,6 +130,44 @@ footer .phone{color:var(--ink);font-size:22px}
 .ownbar button{min-height:36px;padding:0 14px;font-size:14px;background:#1a1405;color:#fff;border-radius:999px;width:auto}
 [hidden]{display:none!important}
 .tnote{font-size:14px;color:var(--mute);margin-top:8px}
+
+/* ---- cleaner layout ---- */
+.mk{width:30px;height:38px;flex:none}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--green);color:#fff;display:flex;align-items:center;gap:10px;padding:8px max(4vw,14px);box-shadow:0 6px 20px -12px rgba(0,0,0,.5);transform:translateY(-110%);transition:transform .25s ease}
+.topbar.show{transform:none}
+.topbar .nm{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:21px;line-height:1;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar button{min-height:40px;padding:0 18px;font-size:15px;background:var(--gold);color:#1a1405;width:auto}
+.herobtn{margin-top:20px;background:var(--gold);color:#1a1405;width:auto;padding:0 28px}
+.abmore summary{cursor:pointer;color:var(--gold-ink);font-weight:600;font-size:15px;list-style:none;display:inline-block;margin-top:2px}
+.abmore summary::-webkit-details-marker{display:none}
+.abmore[open] summary{display:none}
+.abmore p{margin:10px 0 0}
+.dstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.dchip{background:var(--card);border:1px solid rgba(201,162,77,.6);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35}
+.dchip b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.05;color:var(--gold-ink)}
+@media(max-width:600px){.dstrip{grid-template-columns:minmax(0,1fr)}.dchip{display:flex;gap:12px;align-items:baseline}.dchip b{min-width:56px}}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.day{flex:none;width:64px;min-height:72px;padding:6px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;scroll-snap-align:start;font:500 13px Inter,sans-serif}
+.day b{font:700 22px 'Cormorant Garamond',serif;line-height:1}
+.day small{font-size:11px;color:var(--mute)}
+.day[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.day[aria-pressed=true] small{color:#e6efe9}
+.day:disabled{opacity:.4;text-decoration:line-through}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:6px}
+.tb{font-size:14px!important;min-height:40px!important}
+.tb{min-height:44px;padding:0 6px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif}
+.tb[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.tb:disabled{opacity:.35;text-decoration:line-through}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.olink{background:none;border:0;padding:0;min-height:0;color:var(--gold-ink);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;margin-top:8px}
+.more{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:4px}
+.more summary{cursor:pointer;font-weight:600;font-size:15px}
+.more[open] summary{margin-bottom:12px}
+.botbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 24px -14px rgba(0,0,0,.4);display:flex;gap:12px;align-items:center;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s ease}
+.botbar.show{transform:none}
+.botbar .bp{flex:1;font-weight:600;font-size:15px;line-height:1.25;color:var(--gold-ink)}
+.botbar .bp small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.botbar button{width:auto;padding:0 22px;background:var(--green);color:#fff}
+@media(min-width:861px){.botbar{display:none}}
 </style>
 </head>
 <body>
@@ -136,34 +183,33 @@ footer .phone{color:var(--ink);font-size:22px}
   </svg>
   <div class="in">
     <div class="kicker">
-      <svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#c9a24d" stroke-width="1.6"/><path d="M3.5 7C9 10 9 16 3.5 19M22.5 7C17 10 17 16 22.5 19" fill="none" stroke="#c9a24d" stroke-width="1.6"/></svg>
+      <svg viewBox="40 0 320 410" aria-hidden="true" class="mk"><g transform="translate(200 236)"><g transform="rotate(34)"><g id="rkw"><ellipse cx="0" cy="-122" rx="54" ry="72" fill="none" stroke="#FFFFFF" stroke-width="13"/><path d="M-26 -58 L-6 -6 M26 -58 L6 -6" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" fill="none"/><rect x="-7" y="-14" width="14" height="66" rx="4" fill="#FFFFFF"/><rect x="-12" y="48" width="24" height="106" rx="8" fill="#E8D39C"/></g></g><g transform="rotate(-34)"><use href="#rkw"/></g><rect x="-47.0" y="77.6" width="94.1" height="14" rx="7" fill="#C9A24D"/><circle cx="0" cy="-196" r="19" fill="#D8F04A"/></g></svg>
       Tennis lessons with Alejandro Astiz
     </div>
     <h1>Book a lesson</h1>
-    <p>Private, two-player and small-group tennis for kids and adults, all levels. Five quick steps, and I'll confirm your lesson by email or text.</p>
-    <ul class="creds"><li>Trained at Piatti Tennis Center, Italy</li><li>Kids &amp; adults, all levels</li><li>From $70/hr</li><li>7-lesson week: $500</li><li>Your court or mine</li></ul>
+    <p>Private, two-player and small-group tennis for kids and adults, all levels. Book in a minute, and I'll confirm by email or text.</p>
+    <ul class="creds"><li>Trained at Piatti Tennis Center, Italy</li><li>Kids &amp; adults, all levels</li><li>Your court or mine</li></ul>
+    <button type="button" class="herobtn" data-go>Book a lesson</button>
   </div>
 </header>
+<div class="topbar" id="topbar" aria-hidden="true"><svg viewBox="40 0 320 410" aria-hidden="true" class="mk"><g transform="translate(200 236)"><g transform="rotate(34)"><g id="rkw2"><ellipse cx="0" cy="-122" rx="54" ry="72" fill="none" stroke="#FFFFFF" stroke-width="13"/><path d="M-26 -58 L-6 -6 M26 -58 L6 -6" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" fill="none"/><rect x="-7" y="-14" width="14" height="66" rx="4" fill="#FFFFFF"/><rect x="-12" y="48" width="24" height="106" rx="8" fill="#E8D39C"/></g></g><g transform="rotate(-34)"><use href="#rkw2"/></g><rect x="-47.0" y="77.6" width="94.1" height="14" rx="7" fill="#C9A24D"/><circle cx="0" cy="-196" r="19" fill="#D8F04A"/></g></svg><span class="nm">Alejandro Astiz Tennis</span><button type="button" data-go tabindex="-1">Book a lesson</button></div>
 
 <main>
 <section class="about" aria-labelledby="abt" style="padding:0;margin-bottom:16px">
   <div class="abin">
     <h2 id="abt">About Alejandro</h2>
-    <p>I've played tennis all my life, and I train at Piatti Tennis Center in Bordighera, Italy. The academy was founded by Riccardo Piatti, the coach who worked with Jannik Sinner from age 13 to 20 and has also coached stars like Novak Djokovic, Milos Raonic and Maria Sharapova. Young players from all over the world train there to turn pro, backed by a full team of coaches, fitness trainers and mental coaches.</p>
+    <p>I've played tennis all my life and train at Piatti Tennis Center in Italy, the academy of Jannik Sinner's longtime coach. My goal is simple: make sure you have a great time out there and get you to the next level.</p>
+    <details class="abmore"><summary>Read more</summary>
+    <p>The academy in Bordighera was founded by Riccardo Piatti, who coached Jannik Sinner from age 13 to 20 and has also coached stars like Novak Djokovic, Milos Raonic and Maria Sharapova. Young players from all over the world train there to turn pro, backed by a full team of coaches, fitness trainers and mental coaches.</p>
     <p>Training there has shown me how great players are built: clean technique first, smart movement, and a clear plan for every practice. Now I want to share what I've learned with you, whether you're picking up a racket for the first time or getting ready to compete.</p>
-    <p>My goal is simple: make sure you have a great time out there and get you to the next level.</p>
+    </details>
   </div>
 </section>
-<section class="deals" aria-labelledby="dlt">
-  <div class="dlin">
-    <h2 id="dlt">Deals</h2>
-    <div class="dg">
-      <div class="deal"><span class="tg">$500</span><div><b>7-day lesson week</b><p>A 1-hour private lesson every day for a week. <s>$700</s> $500, so you save $200. Pick it under “How often” in step 3.</p></div></div>
-      <div class="deal"><span class="tg">Ahead</span><div><b>Lock in your group's spot</b><p>Two-player and group lessons can be booked ahead at the same time each week for 4, 8 or 12 weeks, so your crew always has a court.</p></div></div>
-      <div class="deal"><span class="tg">50%</span><div><b>Bring a friend, get 50% off</b><p>Send a friend to take a lesson and you get 50% off your next private lesson. Your friend just adds your name when they book.</p></div></div>
-    </div>
-  </div>
-</section>
+<div class="dstrip" aria-label="Deals">
+  <div class="dchip"><b>$500</b><span>7 private lessons in one week <s style="opacity:.6">$700</s></span></div>
+  <div class="dchip"><b>Ahead</b><span>Groups can lock in the same weekly time for up to 12 weeks</span></div>
+  <div class="dchip"><b>50% off</b><span>Send a friend for a lesson, get 50% off your next private</span></div>
+</div>
   <div class="card">
     <form id="f" novalidate>
       <div class="sec">
@@ -208,7 +254,12 @@ footer .phone{color:var(--ink);font-size:22px}
           </div>
           <div id="ageBox" hidden style="margin-top:12px;max-width:220px"><label class="l" for="age">Child's age <span class="req">*</span></label><input type="text" id="age" inputmode="numeric" placeholder="e.g. 11"><div class="err" id="e-age"></div></div>
         </fieldset>
-        <fieldset style="margin-bottom:18px"><legend>Any injuries or physical limits? <span class="hint">— so Alejandro can plan safe drills</span></legend>
+        <fieldset style="margin-bottom:18px"><legend>Any injuries or physical limits?</legend>
+          <div class="chips">
+            <label><input type="radio" name="inj" value="no" checked>No</label>
+            <label><input type="radio" name="inj" value="yes">Yes</label>
+          </div>
+          <div id="injBox" hidden style="margin-top:12px"><div class="hint" style="margin-bottom:8px">Tap any that apply, so Alejandro can plan safe drills.</div>
           <div class="chips" id="limChips">
             <label><input type="checkbox" name="lim" value="Knees">Knees</label>
             <label><input type="checkbox" name="lim" value="Back">Back</label>
@@ -219,7 +270,7 @@ footer .phone{color:var(--ink);font-size:22px}
             <label><input type="checkbox" name="lim" value="Hip">Hip</label>
             <label><input type="checkbox" name="lim" value="Breathing (asthma)">Breathing (asthma)</label>
           </div>
-          <input type="text" id="limNote" placeholder="Details (optional)" style="margin-top:10px" aria-label="Details about injuries or limits">
+          <input type="text" id="limNote" placeholder="Details (optional)" style="margin-top:10px" aria-label="Details about injuries or limits"></div>
         </fieldset>
         <label class="l" for="focus">What do you want to work on? <span class="req">*</span></label>
         <textarea id="focus" placeholder="For example: serve, backhand, footwork, match play, learning the basics"></textarea><div class="err" id="e-focus"></div>
@@ -227,13 +278,18 @@ footer .phone{color:var(--ink);font-size:22px}
 
       <div class="sec">
         <div class="step"><i>3</i>When &amp; where</div>
-        <div class="row" style="margin-bottom:14px">
-          <div><label class="l" for="date">Date <span class="req">*</span></label><input type="date" id="date"><div class="err" id="e-date"></div></div>
-          <div><label class="l" for="time">Start time <span class="req">*</span></label><select id="time"></select><div class="err" id="e-time"></div></div>
-        </div>
-        <p class="tnote" id="tnote">Pick a date to see open times.</p>
-        <div class="row"><div><label class="l" for="len">Length</label><select id="len"><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="150">2.5 hours</option><option value="180">3 hours</option><option value="30">30 minutes</option></select></div>
+        <div class="row" style="margin-bottom:16px"><div><label class="l" for="len">Length</label><select id="len"><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="150">2.5 hours</option><option value="180">3 hours</option><option value="30">30 minutes</option></select></div>
         <div><label class="l" for="rep">How often</label><select id="rep"><option value="1">Just this once</option><option value="4">Same time weekly, 4 weeks</option><option value="8">Same time weekly, 8 weeks</option><option value="12">Same time weekly, 12 weeks</option><option value="pack">7-day week: 1 hour every day, $500 (private)</option></select></div></div>
+        <div style="margin-bottom:16px"><div class="l" id="dayL" style="font-weight:600;font-size:15px;margin-bottom:8px">Day <span class="req">*</span></div>
+          <div class="days" id="days" role="group" aria-labelledby="dayL"></div>
+          <button type="button" class="olink" id="otherDay">Pick a later date</button>
+          <div id="dateBox" hidden style="margin-top:8px;max-width:240px"><label class="sr" for="date">Date</label><input type="date" id="date"></div>
+          <div class="err" id="e-date"></div></div>
+        <div style="margin-bottom:4px"><div class="l" id="timeL" style="font-weight:600;font-size:15px;margin-bottom:4px">Start time <span class="req">*</span></div>
+          <p class="tnote" id="tnote" style="margin:0 0 6px">Pick a day to see open times.</p>
+          <div class="times" id="times" role="group" aria-labelledby="timeL"></div>
+          <label class="sr" for="time">Start time</label><select id="time" class="sr" tabindex="-1" aria-hidden="true"></select>
+          <div class="err" id="e-time"></div></div>
         <fieldset style="margin:18px 0 0"><legend>Where do you want to play? <span class="req">*</span></legend>
           <div class="opts">
             <label class="opt"><input type="radio" name="loc" value="mine" checked><span><b>At Alejandro's court</b><small>I'll send you the exact spot when I confirm.</small></span></label>
@@ -250,9 +306,11 @@ footer .phone{color:var(--ink);font-size:22px}
           <div><label class="l" for="tel">Phone <span class="req">*</span></label><input type="tel" id="tel" autocomplete="tel" inputmode="tel"><div class="err" id="e-tel"></div></div>
         </div>
         <div style="margin-bottom:14px"><label class="l" for="email">Email <span class="req">*</span> <span class="hint">— Alejandro sends your confirmation here</span></label><input type="text" id="email" autocomplete="email" inputmode="email"><div class="err" id="e-email"></div></div>
+        <details class="more" id="more"><summary>Add a note or referral (optional)</summary>
         <div style="margin-bottom:14px"><label class="l" for="refby">Did a friend send you? <span class="hint">— their name, and they get 50% off their next private</span></label><input type="text" id="refby" autocomplete="off" placeholder="Their first and last name"><div class="err" id="e-refby"></div></div>
         <label class="l" for="notes">Anything else? <span class="hint">— ages, injuries, questions</span></label>
         <textarea id="notes" style="min-height:70px"></textarea>
+        </details>
       </div>
 
       <div style="margin-bottom:24px">
@@ -272,6 +330,7 @@ footer .phone{color:var(--ink);font-size:22px}
   </div>
 </main>
 
+<div class="botbar" id="botbar" aria-hidden="true"><div class="bp" id="bbP">Your price</div><button type="button" id="bbGo" tabindex="-1">Review booking</button></div>
 <dialog id="done" aria-labelledby="dt">
   <div class="dl sent" id="sentView" hidden>
     <div class="ok" aria-hidden="true">✓</div>
@@ -304,19 +363,7 @@ footer .phone{color:var(--ink);font-size:22px}
 
 
 
-<section class="pk" aria-labelledby="pkt">
-  <div class="pkin">
-    <h2 id="pkt">Lesson prices</h2>
-    <p>Tennis lessons for kids and adults, beginners to advanced. Shared lessons are grouped by level.</p>
-    <div class="prices">
-      <div class="price"><div class="pl">Private</div><div class="pv">$100<span>/hour</span></div></div>
-      <div class="price"><div class="pl">Two players</div><div class="pv">$90<span>/hour each</span></div></div>
-      <div class="price"><div class="pl">Group of 3–4</div><div class="pv">$70<span>/hour each</span></div></div>
-    </div>
-    <p class="pn" style="margin-bottom:8px">Deals: 7 one-hour private lessons in a week for $500 (save $200). Book group lessons weeks ahead. Send a friend for a lesson and get 50% off your next private.</p>
-    <p class="pn">Pay by Zelle before the lesson (preferred) or cash on the day. Please arrive 10 minutes early for a warm-up.</p>
-  </div>
-</section>
+
 
 <footer>
   Questions? Call or text Alejandro<br><span class="phone">(858) 663-5854</span>
@@ -371,7 +418,7 @@ footer .phone{color:var(--ink);font-size:22px}
   const radio = n => (q(`input[name=${n}]:checked`)||{}).value || '';
 
   const ids = ['name','tel','email','age','addr','limNote','notes','date','time','len','rep','focus','friend','size','refby'];
-  const radios = ['type','party','level','who','pay','loc'];
+  const radios = ['type','party','level','who','pay','loc','inj'];
   const KEY = 'alex-tennis-draft4';
   const read = () => { const d = {}; ids.forEach(i => d[i] = $(i).value); radios.forEach(r => d[r] = radio(r)); d.lim = [...document.querySelectorAll('input[name=lim]:checked')].map(x => x.value); d.credit = $('credit').checked; return d; };
   const save = () => { const d = read(); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e) {} return d; };
@@ -430,6 +477,75 @@ footer .phone{color:var(--ink);font-size:22px}
   $('f').addEventListener('input', e => { if (e.target.classList?.contains('bad')) { e.target.classList.remove('bad'); const er = $('e-' + e.target.id); if (er) er.textContent = ''; } sync(); });
   buildTimes();
   sync();
+
+  // ---- tap pickers for day and time ----
+  const DAYS = 28;
+  const renderDays = () => {
+    const box = $('days'); const cur = $('date').value; const keep = box.scrollLeft; box.textContent = '';
+    let shown = false;
+    for (let i = 0; i < DAYS; i++) {
+      const iso = addDays(today, i); const [y,m,dd] = iso.split('-').map(Number); const dt = new Date(y, m-1, dd);
+      const open = times.some(t => !takenAt(iso, t, $('len').value) && !pastAt(iso, t) && !tooLate(t, $('len').value));
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'day'; b.dataset.d = iso;
+      b.setAttribute('aria-pressed', String(iso === cur)); if (iso === cur) shown = true;
+      b.disabled = !open;
+      b.setAttribute('aria-label', dt.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'}) + (open ? '' : ', fully booked'));
+      const w = document.createElement('span'); w.textContent = i === 0 ? 'Today' : dt.toLocaleDateString('en-US', {weekday:'short'});
+      const n = document.createElement('b'); n.textContent = dd;
+      const mo = document.createElement('small'); mo.textContent = dt.toLocaleDateString('en-US', {month:'short'});
+      b.append(w, n, mo); box.append(b);
+    }
+    box.scrollLeft = keep;
+    const sel = box.querySelector('[aria-pressed=true]'); if (sel && (sel.offsetLeft < box.scrollLeft || sel.offsetLeft + sel.offsetWidth > box.scrollLeft + box.clientWidth)) box.scrollLeft = sel.offsetLeft - 8;
+    if (cur && !shown) $('dateBox').hidden = false;
+  };
+  const renderTimes = () => {
+    const box = $('times'); box.textContent = '';
+    if (!$('date').value) return;
+    [...$('time').options].filter(o => o.value).forEach(o => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'tb'; b.dataset.t = o.value;
+      b.textContent = fmtT(o.value).replace(':00', '').replace(' ', ' ');
+      b.disabled = o.disabled; b.setAttribute('aria-pressed', String(o.value === $('time').value));
+      if (o.disabled) b.setAttribute('aria-label', o.textContent);
+      box.append(b);
+    });
+  };
+  const pick = (el, val) => { el.value = val; el.dispatchEvent(new Event('change', {bubbles: true})); };
+  $('days').addEventListener('click', e => { const b = e.target.closest('.day'); if (!b || b.disabled) return; pick($('date'), b.dataset.d); });
+  $('times').addEventListener('click', e => { const b = e.target.closest('.tb'); if (!b || b.disabled) return; pick($('time'), b.dataset.t); });
+  $('otherDay').addEventListener('click', () => { $('dateBox').hidden = false; $('date').focus(); try { $('date').showPicker(); } catch(e) {} });
+  new MutationObserver(renderTimes).observe($('time'), {childList: true});
+  $('f').addEventListener('change', e => { if (['date','len','rep','time'].includes(e.target.id)) { renderDays(); renderTimes(); } if (e.target.id === 'time') { const fe = $('formErr'); if (fe.textContent && !$('e-time').textContent) {} } });
+  renderDays(); renderTimes();
+  // refresh when Alejandro's taken times load
+  const tnObs = new MutationObserver(() => { renderDays(); renderTimes(); }); tnObs.observe($('tnote'), {childList: true, characterData: true, subtree: true});
+
+  // ---- injuries yes/no ----
+  const injSync = () => { const yes = radio('inj') === 'yes'; $('injBox').hidden = !yes; if (!yes) { document.querySelectorAll('input[name=lim]').forEach(x => x.checked = false); $('limNote').value = ''; } };
+  if ([...document.querySelectorAll('input[name=lim]')].some(x => x.checked) || $('limNote').value) document.querySelectorAll('input[name=inj]').forEach(x => x.checked = x.value === 'yes');
+  document.querySelectorAll('input[name=inj]').forEach(x => x.addEventListener('change', () => { injSync(); save(); }));
+  injSync();
+
+  // ---- optional extras ----
+  if ($('refby').value || $('notes').value) $('more').open = true;
+
+  // ---- jump to booking, sticky bars ----
+  const goForm = () => { $('f').scrollIntoView({behavior: 'smooth', block: 'start'}); };
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', goForm));
+  const hero = q('.hero'), formCard = q('main .card'), submitBtn = q('#f button[type=submit]');
+  let heroGone = false, formIn = false, submitIn = false;
+  const bars = () => {
+    $('topbar').classList.toggle('show', heroGone && !formIn);
+    $('botbar').classList.toggle('show', formIn && !submitIn);
+  };
+  new IntersectionObserver(([en]) => { heroGone = !en.isIntersecting; bars(); }).observe(hero);
+  new IntersectionObserver(([en]) => { formIn = en.isIntersecting; bars(); }, {rootMargin: '-30% 0px -30% 0px'}).observe(formCard);
+  new IntersectionObserver(([en]) => { submitIn = en.isIntersecting; bars(); }).observe(submitBtn);
+  $('topbar').querySelector('button').tabIndex = 0; $('topbar').removeAttribute('aria-hidden');
+  $('bbGo').tabIndex = 0; $('botbar').removeAttribute('aria-hidden');
+  const updBar = () => { const d = read(); $('bbP').textContent = ''; const t = document.createTextNode(fullPrice(d)); const sm = document.createElement('small'); sm.textContent = $('date').value && $('time').value ? `${fmtD($('date').value).replace(/, \d{4}$/, '')} · ${fmtT($('time').value)}` : 'Pick a day and time'; $('bbP').append(t, sm); };
+  $('f').addEventListener('input', updBar); $('f').addEventListener('change', updBar); updBar();
+  $('bbGo').addEventListener('click', () => { if ($('f').requestSubmit) $('f').requestSubmit(); else submitBtn.click(); });
 
   let text = '';
   const dlg = $('done');
