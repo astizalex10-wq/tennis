@@ -69,6 +69,16 @@ dt{color:var(--mute);font-size:14px}dd{margin:0;font-weight:600}
 .abin{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,32px);border-left:0;border-top:3px solid var(--gold)}
 .about h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,36px);line-height:1.1;margin:0 0 10px}
 .about p{margin:0 0 10px;max-width:60ch}.about p:last-child{margin:0}
+.deals{padding:0 max(4vw,12px) 24px}
+.dlin{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,32px);border-top:3px solid var(--gold)}
+.deals h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,36px);line-height:1.1;margin:0 0 14px}
+.dg{display:grid;gap:10px}
+.deal{display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(201,162,77,.6);border-radius:12px;padding:14px 16px}
+.deal .tg{flex:none;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;line-height:1;color:var(--gold-ink);min-width:62px}
+.deal b{display:block;margin-bottom:2px}.deal p{margin:0;font-size:15px}
+.deal s{opacity:.6}
+.credit{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border:1px dashed rgba(201,162,77,.8);border-radius:10px;font-size:15px}
+.credit input{margin-top:3px}
 .pk{padding:8px max(4vw,12px) 40px}
 .pkin{max-width:640px;margin:0 auto;background:var(--green);color:#fff;border-radius:14px;padding:clamp(20px,4vw,32px);border-top:3px solid var(--gold)}
 .pk h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,36px);line-height:1.1;margin:0 0 8px}
@@ -126,7 +136,7 @@ footer .phone{color:var(--ink);font-size:22px}
     </div>
     <h1>Book a lesson</h1>
     <p>Private, two-player and small-group tennis for kids and adults, all levels. Five quick steps, and I'll confirm your lesson by email or text.</p>
-    <ul class="creds"><li>Trained at Piatti Tennis Center, Italy</li><li>Kids &amp; adults, all levels</li><li>From $70/hr</li><li>Your court or mine</li></ul>
+    <ul class="creds"><li>Trained at Piatti Tennis Center, Italy</li><li>Kids &amp; adults, all levels</li><li>From $70/hr</li><li>7-lesson week: $500</li><li>Your court or mine</li></ul>
   </div>
 </header>
 
@@ -137,6 +147,16 @@ footer .phone{color:var(--ink);font-size:22px}
     <p>I've played tennis all my life, and I train at Piatti Tennis Center in Bordighera, Italy. The academy was founded by Riccardo Piatti, the coach who worked with Jannik Sinner from age 13 to 20 and has also coached stars like Novak Djokovic, Milos Raonic and Maria Sharapova. Young players from all over the world train there to turn pro, backed by a full team of coaches, fitness trainers and mental coaches.</p>
     <p>Training there has shown me how great players are built: clean technique first, smart movement, and a clear plan for every practice. Now I want to share what I've learned with you, whether you're picking up a racket for the first time or getting ready to compete.</p>
     <p>My goal is simple: make sure you have a great time out there and get you to the next level.</p>
+  </div>
+</section>
+<section class="deals" aria-labelledby="dlt">
+  <div class="dlin">
+    <h2 id="dlt">Deals</h2>
+    <div class="dg">
+      <div class="deal"><span class="tg">$500</span><div><b>7-day lesson week</b><p>A 1-hour private lesson every day for a week. <s>$700</s> $500, so you save $200. Pick it under “How often” in step 3.</p></div></div>
+      <div class="deal"><span class="tg">Ahead</span><div><b>Lock in your group's spot</b><p>Two-player and group lessons can be booked ahead at the same time each week for 4, 8 or 12 weeks, so your crew always has a court.</p></div></div>
+      <div class="deal"><span class="tg">50%</span><div><b>Bring a friend, get 50% off</b><p>Send a friend to take a lesson and you get 50% off your next private lesson. Your friend just adds your name when they book.</p></div></div>
+    </div>
   </div>
 </section>
   <div class="card">
@@ -208,7 +228,7 @@ footer .phone{color:var(--ink);font-size:22px}
         </div>
         <p class="tnote" id="tnote">Pick a date to see open times.</p>
         <div class="row"><div><label class="l" for="len">Length</label><select id="len"><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="150">2.5 hours</option><option value="180">3 hours</option><option value="30">30 minutes</option></select></div>
-        <div><label class="l" for="rep">How often</label><select id="rep"><option value="1">Just this once</option><option value="4">Same time weekly, 4 weeks</option><option value="8">Same time weekly, 8 weeks</option></select></div></div>
+        <div><label class="l" for="rep">How often</label><select id="rep"><option value="1">Just this once</option><option value="4">Same time weekly, 4 weeks</option><option value="8">Same time weekly, 8 weeks</option><option value="12">Same time weekly, 12 weeks</option><option value="pack">7-day week: 1 hour every day, $500 (private)</option></select></div></div>
         <fieldset style="margin:18px 0 0"><legend>Where do you want to play? <span class="req">*</span></legend>
           <div class="opts">
             <label class="opt"><input type="radio" name="loc" value="mine" checked><span><b>At Alejandro's court</b><small>I'll send you the exact spot when I confirm.</small></span></label>
@@ -225,6 +245,7 @@ footer .phone{color:var(--ink);font-size:22px}
           <div><label class="l" for="tel">Phone <span class="req">*</span></label><input type="tel" id="tel" autocomplete="tel" inputmode="tel"><div class="err" id="e-tel"></div></div>
         </div>
         <div style="margin-bottom:14px"><label class="l" for="email">Email <span class="req">*</span> <span class="hint">— Alejandro sends your confirmation here</span></label><input type="text" id="email" autocomplete="email" inputmode="email"><div class="err" id="e-email"></div></div>
+        <div style="margin-bottom:14px"><label class="l" for="refby">Did a friend send you? <span class="hint">— their name, and they get 50% off their next private</span></label><input type="text" id="refby" autocomplete="off"></div>
         <label class="l" for="notes">Anything else? <span class="hint">— ages, injuries, questions</span></label>
         <textarea id="notes" style="min-height:70px"></textarea>
       </div>
@@ -232,7 +253,8 @@ footer .phone{color:var(--ink);font-size:22px}
       <div style="margin-bottom:24px">
         <div class="step"><i>5</i>Payment</div>
         <p class="price-line" id="priceLine" style="margin:0 0 12px"></p>
-        <div class="opts" role="radiogroup" aria-label="Payment method">
+        <label class="credit" id="creditBox"><input type="checkbox" id="credit"><span><b>Use my friend reward: 50% off this private lesson.</b> For people whose friend already took a lesson. Alejandro checks it when he confirms.</span></label>
+        <div class="opts" role="radiogroup" aria-label="Payment method" style="margin-top:14px">
           <label class="opt"><input type="radio" name="pay" value="zelle" checked><span><b>Zelle before the lesson</b><small>Preferred. Send after Alejandro confirms your time.</small></span></label>
           <label class="opt"><input type="radio" name="pay" value="cash"><span><b>Cash at the lesson</b><small>Pay Alejandro in person on the day.</small></span></label>
         </div>
@@ -276,6 +298,7 @@ footer .phone{color:var(--ink);font-size:22px}
       <div class="price"><div class="pl">Two players</div><div class="pv">$90<span>/hour each</span></div></div>
       <div class="price"><div class="pl">Group of 3–4</div><div class="pv">$70<span>/hour each</span></div></div>
     </div>
+    <p class="pn" style="margin-bottom:8px">Deals: 7 one-hour private lessons in a week for $500 (save $200). Book group lessons weeks ahead. Send a friend for a lesson and get 50% off your next private.</p>
     <p class="pn">Pay by Zelle before the lesson (preferred) or cash on the day. Please arrive 10 minutes early for a warm-up.</p>
   </div>
 </section>
@@ -301,8 +324,11 @@ footer .phone{color:var(--ink);font-size:22px}
   let busy = null;
   const toMin = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
   const addDays = (iso, n) => { const [y,m,dd] = iso.split('-').map(Number); const x = new Date(y, m-1, dd + n); return `${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`; };
-  const weeks = () => Number($('rep').value) || 1;
-  const takenAt = (date, t, len) => { if (!busy || !date) return false; const s = toMin(t), e = s + Number(len); for (let w = 0; w < weeks(); w++) { const dd = addDays(date, 7*w); if (busy.some(b => b.d === dd && s < b.e && b.s < e)) return true; } return false; };
+  const isPack = v => v === 'pack';
+  const repN = v => isPack(v) ? 7 : (Number(v) || 1);
+  const stepD = v => isPack(v) ? 1 : 7;
+  const weeks = () => repN($('rep').value);
+  const takenAt = (date, t, len) => { if (!busy || !date) return false; const s = toMin(t), e = s + Number(len); for (let w = 0; w < weeks(); w++) { const dd = addDays(date, stepD($('rep').value)*w); if (busy.some(b => b.d === dd && s < b.e && b.s < e)) return true; } return false; };
   const tooLate = (t, len) => toMin(t) + Number(len) > 21*60;
   const pastAt = (date, t) => { if (date !== today) return false; const n = new Date(); return toMin(t) <= n.getHours()*60 + n.getMinutes(); };
   const buildTimes = () => {
@@ -314,7 +340,7 @@ footer .phone{color:var(--ink);font-size:22px}
       const o = document.createElement('option'); o.value = t;
       const taken = takenAt(date, t, len), past = pastAt(date, t), late = tooLate(t, len);
       o.disabled = taken || past || late;
-      o.textContent = fmtT(t) + (taken ? (weeks() > 1 ? ' — taken one of those weeks' : ' — taken') : past ? ' — passed' : late ? ' — ends too late' : '');
+      o.textContent = fmtT(t) + (taken ? (weeks() > 1 ? (isPack($('rep').value) ? ' — taken one of those days' : ' — taken one of those weeks') : ' — taken') : past ? ' — passed' : late ? ' — ends too late' : '');
       if (!o.disabled) open++;
       sel.append(o);
     });
@@ -329,16 +355,17 @@ footer .phone{color:var(--ink);font-size:22px}
   const money = n => '$' + (Math.round(n*100)/100).toLocaleString('en-US');
   const radio = n => (q(`input[name=${n}]:checked`)||{}).value || '';
 
-  const ids = ['name','tel','email','age','addr','limNote','notes','date','time','len','rep','focus','friend','size'];
+  const ids = ['name','tel','email','age','addr','limNote','notes','date','time','len','rep','focus','friend','size','refby'];
   const radios = ['type','party','level','who','pay','loc'];
   const KEY = 'alex-tennis-draft4';
-  const read = () => { const d = {}; ids.forEach(i => d[i] = $(i).value); radios.forEach(r => d[r] = radio(r)); d.lim = [...document.querySelectorAll('input[name=lim]:checked')].map(x => x.value); return d; };
+  const read = () => { const d = {}; ids.forEach(i => d[i] = $(i).value); radios.forEach(r => d[r] = radio(r)); d.lim = [...document.querySelectorAll('input[name=lim]:checked')].map(x => x.value); d.credit = $('credit').checked; return d; };
   const save = () => { const d = read(); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e) {} return d; };
   try {
     const d = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (d) {
       ids.forEach(i => { if (typeof d[i] === 'string' && !(i==='date' && d[i] && d[i] < today)) $(i).value = d[i]; });
       radios.forEach(r => { if (d[r]) document.querySelectorAll(`input[name=${r}]`).forEach(x => x.checked = x.value === d[r]); });
+      if (d.credit) $('credit').checked = true;
       if (Array.isArray(d.lim)) document.querySelectorAll('input[name=lim]').forEach(x => x.checked = d.lim.includes(x.value));
     }
   } catch(e) {}
@@ -346,6 +373,16 @@ footer .phone{color:var(--ink);font-size:22px}
   const players = d => d.type === 'private' ? 1 : d.type === 'two' ? 2 : Number(d.size);
   const solo = d => d.type !== 'private' && d.party === 'solo';
   const total = d => { const hrs = Number(d.len)/60, r = RATE[d.type]; return solo(d) || d.type === 'private' ? r*hrs : r*players(d)*hrs; };
+  const PACK = 500;
+  const nLessons = d => solo(d) ? 1 : repN(d.rep);
+  const useCredit = d => d.type === 'private' && !isPack(d.rep) && d.credit;
+  const grand = d => isPack(d.rep) ? PACK : total(d)*nLessons(d) - (useCredit(d) ? total(d)/2 : 0);
+  const fullPrice = d => {
+    if (isPack(d.rep)) return `${money(PACK)} for all 7 lessons (normally ${money(700)}, you save ${money(200)})`;
+    const n = nLessons(d), base = priceText(d);
+    if (n > 1) return `${money(total(d))} per lesson × ${n} weeks = ${money(grand(d))}` + (useCredit(d) ? ' (first lesson 50% off with your friend reward)' : '');
+    return useCredit(d) ? `${money(grand(d))} total (50% off with your friend reward, normally ${money(total(d))})` : base;
+  };
   const priceText = d => d.type === 'private' ? `${money(total(d))} total` : solo(d) ? `${money(total(d))} for you, once you're paired` : `${money(total(d))} total for ${players(d)} players, paid by you`;
   const LVL = {
     'Beginner': 'Beginners start with grip, footwork, and getting the ball over the net consistently.',
@@ -364,7 +401,12 @@ footer .phone{color:var(--ink);font-size:22px}
     if (d.type === 'two') { $('pfT').textContent = "I'm bringing a friend"; $('pfS').textContent = `You pay the full ${money(180*hrs)} for both of you.`; $('friendL').firstChild.textContent = "Friend's name "; }
     if (d.type === 'group') { const n = Number(d.size); $('pfT').textContent = "I'm bringing my group"; $('pfS').textContent = `You pay the full ${money(70*n*hrs)} for ${n} players.`; $('friendL').firstChild.textContent = "Names of the others "; }
     $('lvlHint').textContent = d.level ? LVL[d.level] + (shared ? ' Shared lessons only mix players at the same level.' : '') : '';
-    $('priceLine').textContent = 'Your price: ' + priceText(d) + (Number(d.rep) > 1 && !solo(d) ? ` per lesson × ${d.rep} weeks = ${money(total(d)*Number(d.rep))}` : '');
+    if (isPack(d.rep) && d.type !== 'private') { $('rep').value = '1'; d.rep = '1'; save(); buildTimes(); }
+    if (isPack(d.rep) && d.len !== '60') { $('len').value = '60'; d.len = '60'; save(); buildTimes(); }
+    $('len').disabled = isPack(d.rep);
+    q('#rep option[value=pack]').disabled = d.type !== 'private';
+    $('creditBox').hidden = d.type !== 'private' || isPack(d.rep);
+    $('priceLine').textContent = 'Your price: ' + fullPrice(d);
     $('zelleInfo').hidden = d.pay !== 'zelle';
     $('ageBox').hidden = d.who === 'Adult';
     $('addrBox').hidden = d.loc !== 'yours';
@@ -396,21 +438,25 @@ footer .phone{color:var(--ink);font-size:22px}
     const pay = d.pay === 'zelle' ? `Zelle before the lesson` : 'Cash at the lesson';
     const rows = [['Lesson', `${TYPE[d.type]} ($${RATE[d.type]}/hr${d.type==='private'?'':' each'})`]];
     if (d.type !== 'private') rows.push(['Booking', solo(d) ? 'Just me (waitlist)' : `With ${d.friend.trim()}${d.type==='group' ? ` (${d.size} players)` : ''}`]);
-    const reps = solo(d) ? 1 : Number(d.rep) || 1;
-    const dates = [...Array(reps)].map((_, w) => fmtD(addDays(d.date, 7*w)).replace(/, \d{4}$/, ''));
+    const reps = nLessons(d), pack = isPack(d.rep), step = pack ? 1 : 7;
+    const dates = [...Array(reps)].map((_, w) => fmtD(addDays(d.date, step*w)).replace(/, \d{4}$/, ''));
     rows.push(['When', when], ['Length', LEN[d.len]], ['Where', d.loc === 'yours' ? `At my court: ${d.addr.trim()}` : "At Alejandro's court"]);
-    if (reps > 1) rows.push(['Repeat', `Weekly, ${reps} lessons: ${dates.join('; ')}`]);
-    rows.push( ['Name', d.name.trim()], ['Phone', d.tel.trim()], ['Email', d.email.trim()], ['Player', d.who + (d.who !== 'Adult' ? `, child age ${d.age}` : '')], ['Level', d.level], ['Limits', [d.lim.join(', '), d.limNote.trim()].filter(Boolean).join(' — ') || 'None'], ['Focus', d.focus.trim()], ['Price', reps > 1 ? `${money(total(d))} per lesson (${money(total(d)*reps)} for all ${reps})` : priceText(d)], ['Payment', pay]);
-    if (d.notes.trim()) rows.push(['Notes', d.notes.trim()]);
+    if (reps > 1) rows.push(['Repeat', pack ? `7-day lesson week, every day: ${dates.join('; ')}` : `Weekly, ${reps} lessons: ${dates.join('; ')}`]);
+    rows.push( ['Name', d.name.trim()], ['Phone', d.tel.trim()], ['Email', d.email.trim()], ['Player', d.who + (d.who !== 'Adult' ? `, child age ${d.age}` : '')], ['Level', d.level], ['Limits', [d.lim.join(', '), d.limNote.trim()].filter(Boolean).join(' — ') || 'None'], ['Focus', d.focus.trim()], ['Price', pack ? `${money(PACK/7)} per lesson (${money(PACK)} for the 7-day lesson week, save ${money(200)})` : reps > 1 ? `${money(total(d))} per lesson (${money(grand(d))} for all ${reps}${useCredit(d) ? ', first one 50% off with friend reward' : ''})` : fullPrice(d)], ['Payment', pay]);
+    if (d.refby.trim()) rows.push(['Referred by', `${d.refby.trim()} (give them 50% off their next private)`]);
+    if (useCredit(d)) rows.push(['Reward', 'Using friend reward: 50% off this private lesson (please check)']);
+    const notes = [d.notes.trim(), d.refby.trim() ? `Sent by ${d.refby.trim()}: give them 50% off their next private.` : '', useCredit(d) ? 'Using friend reward (50% off): check it.' : ''].filter(Boolean).join(' ');
+    if (notes) rows.push(['Notes', notes]);
     const sum = $('sum'); sum.textContent = '';
     rows.filter(([k]) => !['Level','Focus','Payment','Limits'].includes(k)).forEach(([k,v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; sum.append(dt, dd); });
     $('lvlInfo').textContent = `${d.level}. ${LVL[d.level]} You want to work on: ${d.focus.trim()}. Alejandro will plan your lesson around this. Every lesson starts with a mini warm-up, so please arrive 10 minutes early.${d.lim.length || d.limNote.trim() ? ' He will keep your limits in mind and choose safe drills.' : ''}`;
+    const payAmt = pack ? `${money(PACK)} for the 7-day lesson week` : reps > 1 ? `${money(total(d))} per lesson` : money(grand(d));
     $('payInfo').textContent = d.pay === 'zelle'
-      ? `${money(total(d))}${(Number(d.rep) > 1 && !solo(d)) ? ' per lesson' : ''} by Zelle to Alejandro Astiz at (858) 663-5854 once Alejandro confirms your time. Put your name and lesson date in the memo.`
-      : `${money(total(d))}${(Number(d.rep) > 1 && !solo(d)) ? ' per lesson' : ''} in cash, paid to Alejandro at the lesson.`;
+      ? `${payAmt} by Zelle to Alejandro Astiz at (858) 663-5854 once Alejandro confirms your time. Put your name and lesson date in the memo.`
+      : `${payAmt} in cash, paid to Alejandro at the lesson.`;
     $('wl').hidden = !solo(d);
     $('wl').textContent = solo(d) ? `You're on the waitlist. Alejandro will text you when another ${d.level.toLowerCase()} player books the same lesson and time, so you're paired with someone at your level. No payment until you're paired.` : '';
-    text = [`Hi Alejandro! I'd like to book ${reps > 1 ? reps + ' weekly tennis lessons' : 'a tennis lesson'}.`, ...rows.map(([k,v]) => `${k}: ${v}`), `Ref: ${d.date} ${d.time} ${d.len} x${reps}`].join('\n');
+    text = [`Hi Alejandro! I'd like to book ${pack ? 'the 7-day lesson week (7 one-hour private lessons, $500)' : reps > 1 ? reps + ' weekly tennis lessons' : 'a tennis lesson'}.`, ...rows.map(([k,v]) => `${k}: ${v}`), `Ref: ${d.date} ${d.time} ${d.len} x${reps}${pack ? ' d1' : ''}`].join('\n');
     $('msg').textContent = text;
     $('sms').href = `sms:${NUM}?&body=${encodeURIComponent(text)}`;
     const subj = `Tennis booking request: ${d.name.trim()}, ${fmtD(d.date)} ${fmtT(d.time)}`;
