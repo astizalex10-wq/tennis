@@ -346,7 +346,7 @@ footer .phone{color:var(--ink);font-size:22px}
     <div class="info"><h4>Your level &amp; goals</h4><p id="lvlInfo"></p></div>
     <div class="info"><h4>Payment</h4><p id="payInfo"></p></div>
     <p class="wl" id="wl" hidden></p>
-    <p style="margin:0 0 10px;font-size:15px"><b>Last step:</b> check your details, then tap Send booking. It goes straight to Alejandro.</p>
+    <p style="margin:0 0 10px;font-size:15px"><b>Last step:</b> check your details, then tap Send booking. You may be asked to tick “I’m not a robot” once, then you come right back here.</p>
     <div class="acts">
       <button class="gold" type="button" id="send" style="flex:1 1 100%">Send booking</button>
       <a class="btn gold" id="mail" href="#" style="flex:1 1 100%" hidden>Email booking instead</a>
@@ -549,7 +549,8 @@ footer .phone{color:var(--ink);font-size:22px}
 
   let text = '';
   const dlg = $('done');
-  const FORM = 'https://formsubmit.co/ajax/' + EMAIL;
+  const FORM = 'https://formsubmit.co/' + EMAIL;
+  const PENDING_KEY = 'alex-tennis-pending';
   const SENT_KEY = 'alex-tennis-sent';
   let payload = null, sending = false;
   const norm = x => String(x || '').toLowerCase().replace(/[^a-z]/g, '');
@@ -569,26 +570,38 @@ footer .phone{color:var(--ink);font-size:22px}
     $('sentP').textContent = again ? 'You already sent this exact booking, so Alejandro has it. He will confirm by text or email.' : 'Alejandro got your request and will confirm your time by text or email, usually the same day. Your time is held once he confirms.';
     dlg.scrollTop = 0; $('sentT').focus({preventScroll: true});
   };
-  $('send').addEventListener('click', async () => {
+  const sendFail = msg => {
+    $('sendMsg').textContent = msg || 'It didn’t go through. Check your connection and tap Try again, or use “Email booking instead” or “Text instead”. Your details are filled in for you.';
+    $('mail').hidden = false; $('send').textContent = 'Try again'; $('send').disabled = false; sending = false;
+  };
+  $('send').addEventListener('click', () => {
     if (sending || !payload) return;
     try { if (localStorage.getItem(SENT_KEY) === payload.message) { showSent(true); return; } } catch(e) {}
+    if (navigator.onLine === false) { sendFail('You seem to be offline. Connect to the internet and tap Try again, or tap “Text instead”.'); return; }
     sending = true; $('send').disabled = true; $('send').textContent = 'Sending…'; $('sendMsg').textContent = '';
-    try {
-      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 15000);
-      const r = await fetch(FORM, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(payload), signal: ctrl.signal});
-      clearTimeout(t);
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || !(j.success === true || j.success === 'true')) throw new Error(j.message || 'not sent');
-      try { localStorage.setItem(SENT_KEY, payload.message); const keep = JSON.parse(localStorage.getItem(KEY) || '{}'); localStorage.setItem(KEY, JSON.stringify({name: keep.name, tel: keep.tel, email: keep.email, who: keep.who, level: keep.level})); } catch(e) {}
-      showSent(false);
-    } catch (err) {
-      $('sendMsg').textContent = 'It didn’t go through from here. Tap “Email booking instead” or “Text instead” and your details are filled in for you.';
-      $('mail').hidden = false; $('send').textContent = 'Try again';
-    } finally { sending = false; $('send').disabled = false; }
+    try { localStorage.setItem(PENDING_KEY, payload.message); } catch(e) {}
+    const back = location.origin + location.pathname + '?sent=1';
+    const form = document.createElement('form'); form.method = 'POST'; form.action = FORM; form.acceptCharset = 'UTF-8'; form.hidden = true;
+    const add = (k, v) => { const inp = document.createElement('input'); inp.type = 'hidden'; inp.name = k; inp.value = v; form.append(inp); };
+    Object.entries(payload).forEach(([k, v]) => { if (k !== '_captcha') add(k, v); });
+    add('_next', back); add('_honey', '');
+    document.body.append(form);
+    form.submit();
+    setTimeout(() => { if (sending && document.visibilityState === 'visible') sendFail(); }, 15000);
   });
-  $('mail').addEventListener('click', () => { try { localStorage.setItem(SENT_KEY, payload.message); } catch(e) {} });
+  window.addEventListener('pageshow', e => { if (e.persisted && sending) { sending = false; $('send').disabled = false; $('send').textContent = 'Send booking'; } });
+  $('mail').addEventListener('click', () => { $('sendMsg').textContent = 'After you tap Send in your email app, Alejandro will have your booking.'; });
   $('another').addEventListener('click', () => { closeDlg(); location.reload(); });
   $('closeSent').addEventListener('click', closeDlg);
+  if (new URLSearchParams(location.search).get('sent') === '1') {
+    try {
+      const m = localStorage.getItem(PENDING_KEY); if (m) localStorage.setItem(SENT_KEY, m); localStorage.removeItem(PENDING_KEY);
+      const keep = JSON.parse(localStorage.getItem(KEY) || '{}'); localStorage.setItem(KEY, JSON.stringify({name: keep.name, tel: keep.tel, email: keep.email, who: keep.who, level: keep.level}));
+    } catch(e) {}
+    try { history.replaceState(null, '', location.pathname); } catch(e) {}
+    openDlg(); showSent(false);
+    $('sentP').textContent = 'Alejandro got your request and will confirm your time by text or email, usually the same day. A copy of your booking is on its way to your email (check spam if you don’t see it).';
+  }
   $('f').addEventListener('submit', e => {
     e.preventDefault();
     const d = save();
